@@ -1,4 +1,3 @@
-// js/cart.js
 document.addEventListener("DOMContentLoaded", () => {
   const cartItemsContainer = document.getElementById("cart-items");
   const totalElement = document.getElementById("cart-total");
@@ -33,7 +32,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     totalElement.textContent = "Total: Rp " + total.toLocaleString();
 
-    // attach remove handlers
     document.querySelectorAll(".remove-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const i = parseInt(btn.dataset.index);
@@ -54,7 +52,6 @@ document.addEventListener("DOMContentLoaded", () => {
       let total = cart.reduce((sum, item) => sum + item.price, 0);
       alert("Checkout berhasil! Total belanja: Rp " + total.toLocaleString());
 
-      // kosongkan keranjang
       cart = [];
       localStorage.removeItem("cart");
       render();
