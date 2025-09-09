@@ -17,14 +17,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     cart.forEach((it, idx) => {
-      total += it.price;
+      const price = Number(it.price) || 0; // ✅ pastikan price selalu angka
+      total += price;
+
       const div = document.createElement("div");
       div.className = "cart-item";
       div.innerHTML = `
         <img src="${it.image}" alt="${it.name}">
         <div style="flex:1">
           <h3>${it.name}</h3>
-          <p class="price">Rp ${it.price.toLocaleString()}</p>
+          <p class="price">Rp ${price.toLocaleString()}</p>
         </div>
         <button data-index="${idx}" class="remove-btn">Hapus</button>
       `;
