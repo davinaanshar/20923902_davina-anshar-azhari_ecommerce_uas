@@ -2,7 +2,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const cartItemsContainer = document.getElementById("cart-items");
   const totalElement = document.getElementById("cart-total");
-  const clearBtn = document.getElementById("clear-cart");
+  const checkoutBtn = document.getElementById("checkout-btn");
 
   let cart = JSON.parse(localStorage.getItem("cart")) || [];
   console.log("cart loaded:", cart);
@@ -17,16 +17,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     cart.forEach((it, idx) => {
-      const price = Number(it.price) || 0; // ✅ pastikan price selalu angka
-      total += price;
-
+      total += it.price;
       const div = document.createElement("div");
       div.className = "cart-item";
       div.innerHTML = `
         <img src="${it.image}" alt="${it.name}">
         <div style="flex:1">
           <h3>${it.name}</h3>
-          <p class="price">Rp ${price.toLocaleString()}</p>
+          <p class="price">Rp ${it.price.toLocaleString()}</p>
         </div>
         <button data-index="${idx}" class="remove-btn">Hapus</button>
       `;
@@ -46,9 +44,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  if (clearBtn) {
-    clearBtn.addEventListener("click", () => {
-      if (!confirm("Kosongkan keranjang?")) return;
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener("click", () => {
+      if (!cart.length) {
+        alert("Keranjang masih kosong!");
+        return;
+      }
+
+      let total = cart.reduce((sum, item) => sum + item.price, 0);
+      alert("Checkout berhasil! Total belanja: Rp " + total.toLocaleString());
+
+      // kosongkan keranjang
       cart = [];
       localStorage.removeItem("cart");
       render();
