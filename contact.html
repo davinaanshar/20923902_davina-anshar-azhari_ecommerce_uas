@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kontak - Bloomistry</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Bloomistry</h1>
+      <nav class="main-nav">
+        <a href="index.html">Beranda</a>
+        <a href="product.html">Produk</a>
+        <a href="contact.html" class="active">Kontak</a>
+        <a href="cart.html">Keranjang</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <h2>Hubungi Kami</h2>
+
+      <form class="contact-form">
+        <label for="name">Nama</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Nama lengkap"
+          required
+        />
+
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Alamat email"
+          required
+        />
+
+        <label for="message">Pesan</label>
+        <textarea
+          id="message"
+          name="message"
+          rows="5"
+          placeholder="Tulis pesan..."
+          required
+        ></textarea>
+
+        <button type="submit" class="btn">Kirim Pesan</button>
+      </form>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2025 Bloomistry</p>
+    </footer>
+
+    <script src="js/form.js"></script>
+  </body>
+</html>
